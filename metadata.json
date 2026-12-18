@@ -1,0 +1,6 @@
+{
+  "name": "A Little Memory for Pari",
+  "description": "A preserved diary memory, thank-you notes, and a personal letter dedicated to Pari.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

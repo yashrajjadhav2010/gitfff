@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    background-color: #FAF7F2;
+    color: #221F1D;
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle archival paper texture using pure CSS radial/linear layers */
+.paper-canvas {
+  background-color: #FAF7F2;
+  background-image:
+    radial-gradient(at 20% 15%, rgba(255, 255, 255, 0.7) 0%, transparent 55%),
+    radial-gradient(at 80% 85%, rgba(227, 220, 207, 0.38) 0%, transparent 60%);
+}
+
+/* Subtle ruled notebook stationery lines for diary narrative & letter */
+.ruled-stationery {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(130, 122, 114, 0.14) 35px,
+    rgba(130, 122, 114, 0.14) 36px
+  );
+  background-position: 0 18px;
+}
+
+/* Smooth page-turn and memory reveal animations (compositor-only) */
+@keyframes memoryFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes diaryReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes noteUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-memory-in {
+  animation: memoryFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-diary-reveal {
+  animation: diaryReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-note-unfold {
+  animation: noteUnfold 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-memory-in,
+  .animate-diary-reveal,
+  .animate-note-unfold {
+    animation: none;
+  }
+}
