@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight, Award, MailOpen, Sparkles } from 'lucide-react';
+import { ArrowRight, Award, Sparkles } from 'lucide-react';
 import { LETTER_PARAGRAPHS } from '../data/storyContent';
+import { PookieBearSticker, PookieRibbonBow } from './PookieDoodles';
 
 interface LetterStationeryProps {
   isOpened: boolean;
@@ -44,9 +45,9 @@ export const LetterStationery: React.FC<LetterStationeryProps> = ({
               className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-[#C82829] via-[#A82D72] to-[#765FA6]"
             />
 
-            {/* Wax seal emblem */}
-            <div className="mx-auto mt-2 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#B32E36]/40 bg-gradient-to-br from-[#C82829] to-[#8E1D25] text-[#FAF7F2] shadow-md">
-              <MailOpen className="h-6 w-6" aria-hidden="true" />
+            {/* Peeking Pookie Bear with Ribbon Seal */}
+            <div className="mx-auto mt-1 flex justify-center">
+              <PookieBearSticker className="h-24 w-24 drop-shadow-xs" />
             </div>
 
             <p className="mt-6 text-xs uppercase tracking-[0.16em] text-[#635B54]">
@@ -84,9 +85,7 @@ export const LetterStationery: React.FC<LetterStationeryProps> = ({
               <span className="font-hand text-3xl text-[#221F1D]">
                 Dear Pari,
               </span>
-              <span className="text-xs tracking-wide text-[#765FA6]">
-                Best Friend Keepsake
-              </span>
+              <PookieRibbonBow className="h-7 w-12 shrink-0" />
             </div>
 
             <div className="mt-6 space-y-5 text-[15px] sm:text-base leading-[1.85] text-[#2A2623]">
@@ -128,7 +127,7 @@ export const LetterStationery: React.FC<LetterStationeryProps> = ({
                 ) : (
                   <div className="animate-note-unfold inline-flex -rotate-3 items-center gap-2 rounded-lg border-2 border-[#A82D72] bg-[#FDF3F8]/90 px-3.5 py-2 text-xs font-semibold tracking-wider uppercase text-[#A82D72]">
                     <Award className="h-4 w-4" aria-hidden="true" />
-                    <span>Kept in Heart · For Pari</span>
+                    <span>Pookie Seal · Kept by Pari</span>
                   </div>
                 )}
               </div>

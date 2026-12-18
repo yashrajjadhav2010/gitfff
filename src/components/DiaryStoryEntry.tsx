@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Bookmark, Star } from 'lucide-react';
 import { STORY_PARAGRAPHS } from '../data/storyContent';
+import { PookieRibbonBow } from './PookieDoodles';
 
 interface DiaryStoryEntryProps {
   highlightedIndices: number[];
@@ -44,6 +45,9 @@ export const DiaryStoryEntry: React.FC<DiaryStoryEntryProps> = ({
           aria-hidden="true"
           className="pointer-events-none absolute -right-3 -top-2 h-6 w-20 rotate-[20deg] bg-[#A82D72]/30 backdrop-blur-[1px]"
         />
+        <div className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2">
+          <PookieRibbonBow className="h-9 w-16 drop-shadow-xs" />
+        </div>
 
         <div className="space-y-4 text-[16px] sm:text-[17px] leading-[1.85] text-[#2A2623]">
           {STORY_PARAGRAPHS.map((paragraph, index) => {

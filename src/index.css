@@ -20,13 +20,13 @@
   }
 }
 
-/* Warm, joyful pastel scrapbook paper canvas */
+/* Warm, joyful pastel pookie scrapbook paper canvas */
 .paper-canvas {
   background-color: #FAF6EE;
   background-image:
-    radial-gradient(at 14% 12%, rgba(253, 232, 242, 0.55) 0%, transparent 45%),
-    radial-gradient(at 88% 18%, rgba(227, 236, 252, 0.55) 0%, transparent 45%),
-    radial-gradient(at 50% 88%, rgba(240, 232, 250, 0.5) 0%, transparent 50%);
+    radial-gradient(at 12% 10%, rgba(252, 224, 238, 0.65) 0%, transparent 45%),
+    radial-gradient(at 88% 16%, rgba(224, 236, 253, 0.6) 0%, transparent 45%),
+    radial-gradient(at 50% 88%, rgba(242, 230, 252, 0.55) 0%, transparent 52%);
 }
 
 /* Ruled notebook stationery lines for diary narrative & letter */
@@ -80,8 +80,30 @@
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-6px) rotate(2deg);
+    transform: translateY(-6px) rotate(2.5deg);
   }
+}
+
+@keyframes floatUpHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.65) rotate(-8deg);
+  }
+  15% {
+    opacity: 0.95;
+    transform: translateY(-40px) scale(1.05) rotate(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-380px) scale(0.9) rotate(-10deg);
+  }
+}
+
+@keyframes jarWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg) scale(1.04); }
+  50% { transform: rotate(6deg) scale(1.06); }
+  75% { transform: rotate(-4deg) scale(1.03); }
 }
 
 .animate-memory-in {
@@ -100,11 +122,21 @@
   animation: gentleFloat 4.5s ease-in-out infinite;
 }
 
+.animate-float-up-heart {
+  animation: floatUpHeart 2.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-jar-wiggle {
+  animation: jarWiggle 0.38s ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-memory-in,
   .animate-diary-reveal,
   .animate-note-unfold,
-  .animate-float-slow {
+  .animate-float-slow,
+  .animate-float-up-heart,
+  .animate-jar-wiggle {
     animation: none;
   }
 }

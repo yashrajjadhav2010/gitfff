@@ -1,13 +1,23 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Gift, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Gift, Heart, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { CelebrationBurst, CelebrationCanvas } from './components/CelebrationCanvas';
 import { DiaryStoryEntry } from './components/DiaryStoryEntry';
 import { DIARY_MEMORIES, DigitalDiaryPage } from './components/DigitalDiaryPage';
 import { FinaleGiftScreen } from './components/FinaleGiftScreen';
 import { LetterStationery } from './components/LetterStationery';
+import {
+  FloatingHeartItem,
+  FloatingHeartsOverlay,
+  MiniCandySticker,
+  MiniChocolateSticker,
+  PookieBearSticker,
+  PookieRibbonBow,
+} from './components/PookieDoodles';
 import { ThankYouNotes } from './components/ThankYouNotes';
 import { CHAPTERS, THANK_YOU_NOTES } from './data/storyContent';
 import { ambientMusic } from './utils/ambientMusic';
+
+const HEART_COLORS = ['#D64B8A', '#C82829', '#765FA6', '#527BB8', '#E87A90'];
 
 export default function App() {
   const [currentStep, setCurrentStep] = useState<number>(1);
@@ -21,7 +31,9 @@ export default function App() {
   const [highlightedLines, setHighlightedLines] = useState<number[]>([]);
   const [isLetterOpened, setIsLetterOpened] = useState<boolean>(false);
   const [isLetterStamped, setIsLetterStamped] = useState<boolean>(false);
+  const [hugsSent, setHugsSent] = useState<number>(0);
   const [burst, setBurst] = useState<CelebrationBurst | null>(null);
+  const [floatingHearts, setFloatingHearts] = useState<FloatingHeartItem[]>([]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -38,6 +50,23 @@ export default function App() {
     ambientMusic.playSparkleChime();
   };
 
+  const spawnFloatingPookie = (count = 7, kindOverride?: FloatingHeartItem['kind']) => {
+    const kinds: FloatingHeartItem['kind'][] = ['heart', 'bow', 'star'];
+    const batch: FloatingHeartItem[] = Array.from({ length: count }, (_, idx) => ({
+      id: Date.now() + Math.random() + idx,
+      leftPercent: 12 + Math.random() * 76,
+      color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)],
+      size: 18 + Math.floor(Math.random() * 14),
+      kind: kindOverride ?? kinds[idx % kinds.length],
+    }));
+
+    setFloatingHearts((prev) => [...prev.slice(-24), ...batch]);
+    window.setTimeout(() => {
+      const batchIds = new Set(batch.map((b) => b.id));
+      setFloatingHearts((prev) => prev.filter((item) => !batchIds.has(item.id)));
+    }, 2200);
+  };
+
   const goToStep = (step: number) => {
     const clamped = Math.max(1, Math.min(6, step));
     setCurrentStep(clamped);
@@ -46,12 +75,14 @@ export default function App() {
 
   const handleOpenGift = () => {
     triggerBurst('grand');
+    spawnFloatingPookie(10);
     goToStep(2);
   };
 
   const handleSelectDiaryMemory = (id: string | null) => {
     setSelectedDiaryMemoryId(id);
     if (!id) return;
+    spawnFloatingPookie(4, 'heart');
     setDiscoveredDiaryIds((prev) => {
       if (prev.includes(id)) return prev;
       const next = [...prev, id];
@@ -65,6 +96,7 @@ export default function App() {
       if (prev.includes(id)) return prev;
       const next = [...prev, id];
       triggerBurst(next.length === THANK_YOU_NOTES.length ? 'grand' : 'soft');
+      spawnFloatingPookie(next.length === THANK_YOU_NOTES.length ? 9 : 4);
       return next;
     });
   };
@@ -72,6 +104,7 @@ export default function App() {
   const handleOpenAllNotes = () => {
     setOpenedNoteIds(THANK_YOU_NOTES.map((n) => n.id));
     triggerBurst('grand');
+    spawnFloatingPookie(10);
   };
 
   const handleToggleHighlight = (index: number) => {
@@ -79,6 +112,7 @@ export default function App() {
       const exists = prev.includes(index);
       if (!exists) {
         triggerBurst('soft');
+        spawnFloatingPookie(4, 'star');
         return [...prev, index];
       }
       return prev.filter((item) => item !== index);
@@ -88,11 +122,19 @@ export default function App() {
   const handleOpenLetter = () => {
     setIsLetterOpened(true);
     triggerBurst('grand');
+    spawnFloatingPookie(9);
   };
 
   const handleStampLetter = () => {
     setIsLetterStamped(true);
     triggerBurst('grand');
+    spawnFloatingPookie(10, 'bow');
+  };
+
+  const handleSendHug = () => {
+    setHugsSent((h) => h + 1);
+    triggerBurst('grand');
+    spawnFloatingPookie(12);
   };
 
   const toggleMusic = () => {
@@ -108,6 +150,7 @@ export default function App() {
   return (
     <div className="paper-canvas min-h-screen flex flex-col text-[#221F1D]">
       <CelebrationCanvas burst={burst} />
+      <FloatingHeartsOverlay items={floatingHearts} />
 
       {/* Compact 3-zone top bar */}
       <header className="sticky top-0 z-30 border-b border-[#E3DCCF]/90 bg-[#FAF6EE]/92 backdrop-blur-md">
@@ -118,7 +161,7 @@ export default function App() {
             onClick={() => goToStep(1)}
             className="min-h-[44px] flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-[#221F1D] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A82D72] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Gift className="h-4 w-4 text-[#A82D72]" aria-hidden="true" />
+            <Gift className="h-4 w-4 text-[#D64B8A]" aria-hidden="true" />
             <span>For Pari</span>
           </button>
 
@@ -155,8 +198,8 @@ export default function App() {
               aria-pressed={isMusicPlaying}
               className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A82D72] whitespace-nowrap shrink-0 cursor-pointer ${
                 isMusicPlaying
-                  ? 'border-[#A82D72]/45 bg-[#FDF3F8] text-[#A82D72]'
-                  : 'border-[#DCD3C4] bg-[#FFFDF9] text-[#4C453F] hover:border-[#A82D72]/50 hover:text-[#221F1D]'
+                  ? 'border-[#D64B8A]/50 bg-[#FFF2F8] text-[#A82D72]'
+                  : 'border-[#DCD3C4] bg-[#FFFDF9] text-[#4C453F] hover:border-[#D64B8A]/50 hover:text-[#221F1D]'
               }`}
             >
               {isMusicPlaying ? (
@@ -173,78 +216,67 @@ export default function App() {
       {/* Colorful gradient reading progress bar */}
       <div className="h-[3px] w-full bg-[#ECE5D8]">
         <div
-          className="h-full bg-gradient-to-r from-[#C82829] via-[#A82D72] to-[#527BB8] transition-transform duration-500 ease-out origin-left"
+          className="h-full bg-gradient-to-r from-[#C82829] via-[#D64B8A] to-[#527BB8] transition-transform duration-500 ease-out origin-left"
           style={{ transform: `scaleX(${currentStep / 6})` }}
         />
       </div>
 
       <main className="flex flex-1 flex-col justify-center">
-        {/* SCREEN 1: THE WELCOME (WRAPPED GIFT COVER) */}
+        {/* SCREEN 1: THE WELCOME (COZY POOKIE GIFT COVER) */}
         {currentStep === 1 && (
           <section
             aria-labelledby="welcome-heading"
             className="animate-memory-in mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-5 py-10 sm:px-8 sm:py-16"
           >
             <div className="relative w-full max-w-xl">
-              {/* Floating colourful scrapbook charms around the gift card */}
+              {/* Floating colourful pookie scrapbook charms around the gift box */}
               <div
                 aria-hidden="true"
-                className="animate-float-slow pointer-events-none absolute -left-3 -top-5 hidden sm:flex h-12 w-12 -rotate-12 items-center justify-center rounded-xl border border-[#EBC9DA] bg-[#FDF3F8] shadow-sm"
+                className="animate-float-slow pointer-events-none absolute -left-5 -top-4 hidden sm:flex h-14 w-14 -rotate-12 items-center justify-center rounded-2xl border border-[#F2C6DA] bg-[#FFF2F8] shadow-sm"
               >
-                <span className="font-hand text-xl font-semibold text-[#A82D72]">Sweet</span>
+                <MiniCandySticker className="h-10 w-10" />
               </div>
               <div
                 aria-hidden="true"
-                className="animate-float-slow pointer-events-none absolute -right-4 top-12 hidden sm:flex h-12 w-12 rotate-12 items-center justify-center rounded-xl border border-[#C8DAF0] bg-[#F1F6FC] shadow-sm"
+                className="animate-float-slow pointer-events-none absolute -right-5 top-10 hidden sm:flex h-14 w-14 rotate-12 items-center justify-center rounded-2xl border border-[#F2D2C6] bg-[#FFF7F3] shadow-sm"
                 style={{ animationDelay: '1.1s' }}
               >
-                <Sparkles className="h-5 w-5 text-[#527BB8]" />
+                <MiniChocolateSticker className="h-10 w-10" />
+              </div>
+              <div
+                aria-hidden="true"
+                className="animate-float-slow pointer-events-none absolute -bottom-4 -right-3 hidden sm:flex h-12 w-12 -rotate-6 items-center justify-center rounded-2xl border border-[#D4CCF0] bg-[#F5F2FD] shadow-sm"
+                style={{ animationDelay: '0.6s' }}
+              >
+                <Sparkles className="h-5 w-5 text-[#765FA6]" />
               </div>
 
-              {/* Wrapped Gift Box Card */}
-              <div className="relative overflow-hidden rounded-2xl border border-[#E2D6C5] bg-[#FFFDF9] px-6 py-12 text-center shadow-[0_26px_60px_-20px_rgba(168,45,114,0.22),0_10px_24px_-12px_rgba(38,31,29,0.12)] sm:px-12 sm:py-14">
-                {/* Satin Gift Ribbon Crossing Vertically & Horizontally */}
+              {/* Wrapped Pookie Gift Card */}
+              <div className="relative overflow-hidden rounded-3xl border border-[#ECCBD9] bg-[#FFFDF9] px-6 py-10 text-center shadow-[0_26px_60px_-20px_rgba(214,75,138,0.24),0_10px_24px_-12px_rgba(38,31,29,0.12)] sm:px-12 sm:py-12">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-2.5 bg-gradient-to-r from-[#C82829] via-[#A82D72] to-[#765FA6]"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-2.5 bg-gradient-to-r from-[#C82829] via-[#D64B8A] to-[#765FA6]"
                 />
 
-                {/* Gift Bow Illustration */}
-                <div className="mx-auto flex justify-center">
-                  <svg
-                    width="88"
-                    height="46"
-                    viewBox="0 0 88 46"
-                    aria-hidden="true"
-                    className="drop-shadow-xs"
-                  >
-                    <path
-                      d="M 44 26 C 28 6, 6 10, 10 26 C 14 38, 34 32, 44 26 Z"
-                      fill="#A82D72"
-                    />
-                    <path
-                      d="M 44 26 C 60 6, 82 10, 78 26 C 74 38, 54 32, 44 26 Z"
-                      fill="#C82829"
-                    />
-                    <path d="M 40 28 L 28 44 L 38 40 Z" fill="#8E1D25" />
-                    <path d="M 48 28 L 60 44 L 50 40 Z" fill="#86215A" />
-                    <circle cx="44" cy="25" r="7" fill="#765FA6" stroke="#FFFDF9" strokeWidth="2" />
-                  </svg>
+                {/* Cute Peeking Bear + Ribbon Bow */}
+                <div className="mx-auto flex flex-col items-center">
+                  <PookieBearSticker className="h-24 w-24 drop-shadow-xs" />
+                  <PookieRibbonBow className="-mt-2 h-8 w-14" />
                 </div>
 
-                <p className="mt-4 text-xs uppercase tracking-[0.2em] text-[#765FA6]">
-                  From Yashiii · A Digital Memory Gift
+                <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#A82D72]">
+                  From Yashiii · A Little Memory Gift
                 </p>
 
                 <h1
                   id="welcome-heading"
-                  className="mt-4 font-display text-[clamp(2.75rem,7vw,4.5rem)] font-medium leading-[1.06] tracking-tight text-[#221F1D] text-balance"
+                  className="mt-3 font-display text-[clamp(2.75rem,7vw,4.5rem)] font-medium leading-[1.06] tracking-tight text-[#221F1D] text-balance"
                 >
                   Hey Pari!
                 </h1>
 
                 <div
-                  className="mx-auto my-6 h-[2px] w-16 rounded-full bg-gradient-to-r from-[#C82829] via-[#A82D72] to-[#527BB8]"
+                  className="mx-auto my-5 h-[2px] w-16 rounded-full bg-gradient-to-r from-[#C82829] via-[#D64B8A] to-[#527BB8]"
                   aria-hidden="true"
                 />
 
@@ -252,11 +284,11 @@ export default function App() {
                   I have preserved a little memory, and there&apos;s something I want you to see.
                 </p>
 
-                <div className="mt-9">
+                <div className="mt-8">
                   <button
                     type="button"
                     onClick={handleOpenGift}
-                    className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#C82829] via-[#A82D72] to-[#765FA6] px-8 py-3.5 text-sm font-medium tracking-wide text-white shadow-[0_14px_30px_-10px_rgba(168,45,114,0.5)] transition-all duration-200 hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A82D72] whitespace-nowrap cursor-pointer"
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#C82829] via-[#D64B8A] to-[#765FA6] px-8 py-3.5 text-sm font-medium tracking-wide text-white shadow-[0_14px_30px_-10px_rgba(214,75,138,0.52)] transition-all duration-200 hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D64B8A] whitespace-nowrap cursor-pointer"
                   >
                     <Gift className="h-4 w-4" aria-hidden="true" />
                     <span>Open Your Surprise</span>
@@ -264,7 +296,7 @@ export default function App() {
                 </div>
 
                 <p className="mt-6 text-xs text-[#6E645C]">
-                  Digital diary page · 7 thank-you notes · Personal letter from Yashiii
+                  Digital diary · Sweet jar · 7 thank-you notes · Letter from Yashiii
                 </p>
               </div>
             </div>
@@ -278,7 +310,6 @@ export default function App() {
             className="animate-memory-in mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-12"
           >
             <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-12">
-              {/* Mobile heading */}
               <div className="lg:hidden text-center">
                 <p className="text-xs uppercase tracking-[0.18em] text-[#C82829]">
                   Chapter 02 · Our Little Memory
@@ -300,7 +331,7 @@ export default function App() {
                 />
               </div>
 
-              {/* Story context, interactive features & continue */}
+              {/* Story context, interactive features & pookie sticker reactions */}
               <div className="lg:col-span-6 flex flex-col items-center text-center lg:items-start lg:text-left">
                 <div className="hidden lg:block">
                   <p className="text-xs uppercase tracking-[0.18em] text-[#C82829]">
@@ -313,7 +344,7 @@ export default function App() {
                     Some memories are too precious to throw away.
                   </h2>
                   <div
-                    className="my-6 h-[2px] w-16 rounded-full bg-gradient-to-r from-[#C82829] via-[#A82D72] to-[#527BB8]"
+                    className="my-6 h-[2px] w-16 rounded-full bg-gradient-to-r from-[#C82829] via-[#D64B8A] to-[#527BB8]"
                     aria-hidden="true"
                   />
                 </div>
@@ -359,11 +390,37 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                {/* Cute Pookie Reaction Stickers Strip */}
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerBurst('soft');
+                      spawnFloatingPookie(7, 'heart');
+                    }}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#F2C6DA] bg-[#FFF2F8] px-3.5 py-1.5 text-xs font-medium text-[#A82D72] transition-transform active:scale-95 cursor-pointer whitespace-nowrap"
+                  >
+                    <Heart className="h-3.5 w-3.5" fill="#D64B8A" aria-hidden="true" />
+                    <span>Cute!</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      triggerBurst('soft');
+                      spawnFloatingPookie(7, 'bow');
+                    }}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D4CCF0] bg-[#F5F2FD] px-3.5 py-1.5 text-xs font-medium text-[#6D54A3] transition-transform active:scale-95 cursor-pointer whitespace-nowrap"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Pookie Ribbon</span>
+                  </button>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <button
                     type="button"
                     onClick={() => goToStep(3)}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#8E1D25] via-[#A82D72] to-[#765FA6] px-8 py-3.5 text-sm font-medium tracking-wide text-white shadow-md transition-all duration-200 hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A82D72] whitespace-nowrap cursor-pointer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#8E1D25] via-[#D64B8A] to-[#765FA6] px-8 py-3.5 text-sm font-medium tracking-wide text-white shadow-md transition-all duration-200 hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D64B8A] whitespace-nowrap cursor-pointer"
                   >
                     <span>Open Your Thank-You Notes</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -380,6 +437,10 @@ export default function App() {
             openedIds={openedNoteIds}
             onOpenNote={handleOpenNote}
             onOpenAll={handleOpenAllNotes}
+            onJarPick={() => {
+              triggerBurst('soft');
+              spawnFloatingPookie(5);
+            }}
             onContinue={() => goToStep(4)}
           />
         )}
@@ -402,6 +463,7 @@ export default function App() {
             onStampLetter={handleStampLetter}
             onContinue={() => {
               triggerBurst('grand');
+              spawnFloatingPookie(8);
               goToStep(6);
             }}
           />
@@ -413,8 +475,13 @@ export default function App() {
             discoveredCount={discoveredDiaryIds.length}
             openedNotesCount={openedNoteIds.length}
             highlightedCount={highlightedLines.length}
+            hugsSent={hugsSent}
             isStamped={isLetterStamped}
-            onCelebrate={() => triggerBurst('grand')}
+            onSendHug={handleSendHug}
+            onJarPick={() => {
+              triggerBurst('soft');
+              spawnFloatingPookie(6);
+            }}
             onRevisitDiary={() => goToStep(2)}
             onRestart={() => goToStep(1)}
           />

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, Heart, Sparkles } from 'lucide-react';
 import { THANK_YOU_NOTES } from '../data/storyContent';
+import { PookieJar } from './PookieJar';
 
 interface ThankYouNotesProps {
   openedIds: number[];
   onOpenNote: (id: number) => void;
   onOpenAll: () => void;
+  onJarPick?: () => void;
   onContinue: () => void;
 }
 
@@ -13,6 +15,7 @@ export const ThankYouNotes: React.FC<ThankYouNotesProps> = ({
   openedIds,
   onOpenNote,
   onOpenAll,
+  onJarPick,
   onContinue,
 }) => {
   const [lovedIds, setLovedIds] = useState<number[]>([]);
@@ -171,7 +174,11 @@ export const ThankYouNotes: React.FC<ThankYouNotesProps> = ({
         })}
       </div>
 
-      <div className="mt-10 flex flex-col items-center gap-3 text-center">
+      <div className="mt-10">
+        <PookieJar onPickNote={onJarPick} />
+      </div>
+
+      <div className="mt-9 flex flex-col items-center gap-3 text-center">
         <button
           type="button"
           onClick={onContinue}
