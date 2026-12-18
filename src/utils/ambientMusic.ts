@@ -135,6 +135,31 @@ class AmbientMusicPlayer {
     }
   }
 
+  public playSparkleChime(): void {
+    if (!this.isPlaying || !this.ctx || !this.filter) return;
+    try {
+      const now = this.ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, idx) => {
+        if (!this.ctx || !this.filter) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const start = now + idx * 0.07;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.14, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.85);
+        osc.connect(gain);
+        gain.connect(this.filter);
+        osc.start(start);
+        osc.stop(start + 0.9);
+      });
+    } catch {
+      // Ignore audio chime errors
+    }
+  }
+
   public getPlaying(): boolean {
     return this.isPlaying;
   }

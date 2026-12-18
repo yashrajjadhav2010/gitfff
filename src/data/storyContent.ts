@@ -3,12 +3,14 @@ export interface ThankYouNote {
   label: string;
   message: string;
   tiltClass: string;
+  cardBg: string;
+  cardBorder: string;
+  tapeColor: string;
+  accentColor: string;
 }
 
-export const DIARY_IMAGE_SRC = '/assets/aistudio/20261218_121223_9dd41ca8.jpg';
-
 export const CHAPTERS = [
-  { id: 1, title: 'Welcome' },
+  { id: 1, title: 'Gift Cover' },
   { id: 2, title: 'Our Memory' },
   { id: 3, title: 'Thank You' },
   { id: 4, title: 'Diary Note' },
@@ -21,37 +23,61 @@ export const THANK_YOU_NOTES: ThankYouNote[] = [
     id: 1,
     label: 'Note 01',
     message: 'Thank you for those chocolates.',
-    tiltClass: 'sm:-rotate-[0.6deg]',
+    tiltClass: 'sm:-rotate-[0.7deg]',
+    cardBg: '#FDF3F8',
+    cardBorder: '#EBC9DA',
+    tapeColor: 'rgba(168, 45, 114, 0.25)',
+    accentColor: '#A82D72',
   },
   {
     id: 2,
     label: 'Note 02',
     message: 'Thank you for motivating me when I needed it.',
-    tiltClass: 'sm:rotate-[0.5deg]',
+    tiltClass: 'sm:rotate-[0.6deg]',
+    cardBg: '#F4F2FC',
+    cardBorder: '#D5CCEE',
+    tapeColor: 'rgba(118, 95, 166, 0.28)',
+    accentColor: '#6D54A3',
   },
   {
     id: 3,
     label: 'Note 03',
     message: 'Thank you for believing in me.',
     tiltClass: 'sm:-rotate-[0.4deg]',
+    cardBg: '#F1F6FC',
+    cardBorder: '#C8DAF0',
+    tapeColor: 'rgba(82, 123, 184, 0.26)',
+    accentColor: '#4169A6',
   },
   {
     id: 4,
     label: 'Note 04',
     message: 'Thank you for guiding me whenever I need direction.',
-    tiltClass: 'sm:rotate-[0.6deg]',
+    tiltClass: 'sm:rotate-[0.7deg]',
+    cardBg: '#FEF7EE',
+    cardBorder: '#EED8BA',
+    tapeColor: 'rgba(217, 155, 38, 0.26)',
+    accentColor: '#9E6A14',
   },
   {
     id: 5,
     label: 'Note 05',
     message: 'Thank you for encouraging me to do better.',
     tiltClass: 'sm:-rotate-[0.5deg]',
+    cardBg: '#FDF2F2',
+    cardBorder: '#EDC9C9',
+    tapeColor: 'rgba(200, 40, 41, 0.24)',
+    accentColor: '#B82829',
   },
   {
     id: 6,
     label: 'Note 06',
     message: 'Thank you for being someone who makes difficult days feel a little easier.',
-    tiltClass: 'sm:rotate-[0.4deg]',
+    tiltClass: 'sm:rotate-[0.5deg]',
+    cardBg: '#F1F8F4',
+    cardBorder: '#C5E1D1',
+    tapeColor: 'rgba(66, 138, 97, 0.25)',
+    accentColor: '#357350',
   },
   {
     id: 7,
@@ -59,6 +85,10 @@ export const THANK_YOU_NOTES: ThankYouNote[] = [
     message:
       'Thank you for all those little things that you might not even realise matter so much.',
     tiltClass: 'sm:-rotate-[0.3deg]',
+    cardBg: '#F7F2FA',
+    cardBorder: '#DECBE9',
+    tapeColor: 'rgba(142, 58, 133, 0.25)',
+    accentColor: '#7D3276',
   },
 ];
 

@@ -14,34 +14,34 @@
 
   body {
     font-family: var(--font-serif);
-    background-color: #FAF7F2;
+    background-color: #FAF6EE;
     color: #221F1D;
     overflow-x: hidden;
   }
 }
 
-/* Subtle archival paper texture using pure CSS radial/linear layers */
+/* Warm, joyful pastel scrapbook paper canvas */
 .paper-canvas {
-  background-color: #FAF7F2;
+  background-color: #FAF6EE;
   background-image:
-    radial-gradient(at 20% 15%, rgba(255, 255, 255, 0.7) 0%, transparent 55%),
-    radial-gradient(at 80% 85%, rgba(227, 220, 207, 0.38) 0%, transparent 60%);
+    radial-gradient(at 14% 12%, rgba(253, 232, 242, 0.55) 0%, transparent 45%),
+    radial-gradient(at 88% 18%, rgba(227, 236, 252, 0.55) 0%, transparent 45%),
+    radial-gradient(at 50% 88%, rgba(240, 232, 250, 0.5) 0%, transparent 50%);
 }
 
-/* Subtle ruled notebook stationery lines for diary narrative & letter */
+/* Ruled notebook stationery lines for diary narrative & letter */
 .ruled-stationery {
   background-color: #FFFDF9;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent,
     transparent 35px,
-    rgba(130, 122, 114, 0.14) 35px,
-    rgba(130, 122, 114, 0.14) 36px
+    rgba(130, 142, 164, 0.17) 35px,
+    rgba(130, 142, 164, 0.17) 36px
   );
   background-position: 0 18px;
 }
 
-/* Smooth page-turn and memory reveal animations (compositor-only) */
 @keyframes memoryFadeUp {
   0% {
     opacity: 0;
@@ -75,22 +75,36 @@
   }
 }
 
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
 .animate-memory-in {
-  animation: memoryFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: memoryFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-diary-reveal {
-  animation: diaryReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: diaryReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-note-unfold {
   animation: noteUnfold 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.animate-float-slow {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-memory-in,
   .animate-diary-reveal,
-  .animate-note-unfold {
+  .animate-note-unfold,
+  .animate-float-slow {
     animation: none;
   }
 }
